@@ -1,8 +1,9 @@
-name: Publicar Barbearia de Elite no GitHub Pages
+name: Publicar Barbearia de Elite e Grid Overlay
 on:
   push:
     paths:
       - "barbearia-de-elite/**"
+      - "grid-overlay/**"
       - ".github/workflows/barbearia-pages.yml"
     branches: ["main"]
   workflow_dispatch:
@@ -24,10 +25,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configurar Pages
         uses: actions/configure-pages@v5
-      - name: Preparar arquivos do site
+      - name: Preparar os dois projetos
+        run: |
+          mkdir -p public/grid-overlay
+          cp -R barbearia-de-elite/. public/
+          cp -R grid-overlay/. public/grid-overlay/
+      - name: Enviar arquivos do site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./barbearia-de-elite"
-      - name: Publicar site
+          path: "./public"
+      - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
