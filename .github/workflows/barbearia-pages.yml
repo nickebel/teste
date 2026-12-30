@@ -23,11 +23,13 @@ jobs:
         uses: actions/checkout@v6
       - name: Configurar Pages
         uses: actions/configure-pages@v6
-      - name: Preparar os dois projetos
+      - name: Preparar os dois projetos e compatibilidade de endereço
         run: |
-          mkdir -p public/grid-overlay
+          mkdir -p public/grid-overlay public/barbearia-de-elite
           cp -R barbearia-de-elite/. public/
+          cp -R barbearia-de-elite/. public/barbearia-de-elite/
           cp -R grid-overlay/. public/grid-overlay/
+          touch public/.nojekyll
       - name: Enviar arquivos do site
         uses: actions/upload-pages-artifact@v5
         with:
