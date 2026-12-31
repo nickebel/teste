@@ -129,113 +129,29 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 
 .arrow-mark{display:inline-block;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);vertical-align:middle;margin-left:.35em;flex:none}.arrow-mark--down{transform:rotate(135deg)}.arrow-mark--up{transform:rotate(-45deg)}
 
+
 /* Ajustes de fotografia e alinhamento */
-.service-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:stretch;
-}
-.service{
-  display:flex;
-  flex-direction:column;
-  min-height:0;
-  padding:0;
-  overflow:hidden;
-}
-.service-no{
-  z-index:2;
-  top:14px;
-  right:14px;
-  padding:6px 9px;
-  color:#e5edf8;
-  background:#080b12c9;
-  border:1px solid #ffffff25;
-  backdrop-filter:blur(8px);
-}
-.service-photo{
-  position:relative;
-  width:100%;
-  aspect-ratio:1.9 / 1;
-  overflow:hidden;
-  background:#111b2a;
-}
-.service-photo::after{
-  content:"";
-  position:absolute;
-  inset:45% 0 0;
-  background:linear-gradient(transparent,#05080d66);
-  pointer-events:none;
-}
-.service-photo img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  filter:brightness(.78) saturate(.78);
-  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .35s;
-}
-.service:hover .service-photo img{
-  transform:scale(1.045);
-  filter:brightness(.96) saturate(.92);
-}
-.service-body{
-  display:flex;
-  flex:1;
-  flex-direction:column;
-  align-items:flex-start;
-  min-height:210px;
-  padding:22px 25px 24px;
-}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.service{display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+.service-no{z-index:2;top:14px;right:14px;padding:6px 9px;color:#e5edf8;background:#080b12c9;border:1px solid #ffffff25;backdrop-filter:blur(8px)}
+.service-photo{position:relative;width:100%;aspect-ratio:1.9/1;overflow:hidden;background:#111b2a}
+.service-photo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#05080d66);pointer-events:none}
+.service-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.78) saturate(.78);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .35s}
+.service:hover .service-photo img{transform:scale(1.045);filter:brightness(.96) saturate(.92)}
+.service-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-height:210px;padding:22px 25px 24px}
 .service-body h3{margin:0 0 9px}
-.service-body p{
-  max-width:310px;
-  margin:0;
-  font-size:12px;
-  line-height:1.75;
-  color:var(--muted);
-}
-.service-body a{
-  display:inline-flex;
-  align-items:center;
-  margin-top:auto;
-  padding-top:22px;
-}
-.gallery-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-rows:none;
-  gap:16px;
-  align-items:stretch;
-}
-.gallery-item{
-  min-width:0;
-  min-height:0;
-  margin:0;
-  aspect-ratio:4 / 3;
-}
+.service-body p{max-width:310px;margin:0;font-size:12px;line-height:1.75;color:var(--muted)}
+.service-body a{display:inline-flex;align-items:center;margin-top:auto;padding-top:22px}
+.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;gap:16px;align-items:stretch}
+.gallery-item{min-width:0;min-height:0;margin:0;aspect-ratio:4/3}
 .gallery-item:first-child{grid-row:auto}
-.gallery-item img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-}
+.gallery-item img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:760px){
-  .service-grid{grid-template-columns:1fr;gap:14px}
-  .service-photo{aspect-ratio:16 / 9}
-  .service-body{min-height:190px;padding:20px 22px 22px}
-  .gallery-grid{
-    grid-template-columns:1fr;
-    grid-template-rows:none;
-    gap:12px;
-  }
-  .gallery-item,
-  .gallery-item:first-child{
-    grid-column:auto;
-    grid-row:auto;
-    aspect-ratio:16 / 9;
-  }
+.service-grid{grid-template-columns:1fr;gap:14px}
+.service-photo{aspect-ratio:16/9}
+.service-body{min-height:190px;padding:20px 22px 22px}
+.gallery-grid{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
+.gallery-item,.gallery-item:first-child{grid-column:auto;grid-row:auto;aspect-ratio:16/9}
 }
 
 </style>
@@ -280,7 +196,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
   <div class="service-body"><h3>Corte + barba</h3><p>Um cuidado completo para renovar o visual de uma só vez.</p><a href="#agendar">QUERO AGENDAR <span><span class="arrow-mark" aria-hidden="true"></span></span></a></div>
 </article>
 </div>
-<p class="fine-print">Fotografias ilustrativas de referência. Consulte a barbearia para confirmar opções, valores e disponibilidade.</p><a href="#agendar">QUERO AGENDAR <span><span class="arrow-mark" aria-hidden="true"></span></span></a></article><article class="service"><span class="service-no">02 / BEARD</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="5.5" rx="1"/><path d="M8 5.5v1.5M11 5.5v1.5M14 5.5v1.5M17 5.5v1.5M12 9v11.5M9 20.5h6"/></svg></div><h3>Barba</h3><p>Contornos definidos e acabamento cuidadoso para completar sua presença.</p><a href="#agendar">QUERO AGENDAR <span><span class="arrow-mark" aria-hidden="true"></span></span></a></article><article class="service"><span class="service-no">03 / COMBO</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8 19.5 19.5M14 10 19.5 4.5M8 16l4-4"/><path d="M17 3v4M15 5h4"/></svg></div><h3>Corte + barba</h3><p>Um cuidado completo para renovar o visual de uma só vez.</p><a href="#agendar">QUERO AGENDAR <span><span class="arrow-mark" aria-hidden="true"></span></span></a></article></div><p class="fine-print">Serviços apresentados como referência inicial. Consulte a barbearia para confirmar opções e valores.</p></div></section>
+<p class="fine-print">Fotografias ilustrativas de referência. Consulte a barbearia para confirmar opções, valores e disponibilidade.</p></div></section>
 <section class="section gallery" id="galeria"><div class="wrap"><div class="gallery-head"><div><div class="kicker">03 / INSPIRAÇÃO</div><h2 class="section-title">Detalhes que <em>definem.</em></h2></div><div class="gallery-side"><p>Um olhar sobre o universo da barbearia. As imagens são referências visuais, não um portfólio de trabalhos locais.</p><button class="heart-button" id="heart-button" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.4 5.4 0 0 0-7.6 0L12 6.1l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.3 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span>CURTIU A INSPIRAÇÃO?</span></button></div></div><div class="gallery-grid"><figure class="gallery-item"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Ferramentas profissionais organizadas em uma bancada de barbearia"><figcaption class="gallery-label">PRECISÃO <b>NO ACABAMENTO</b></figcaption></figure><figure class="gallery-item"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=85" alt="Barbeiro trabalhando no acabamento do corte de um cliente"><figcaption class="gallery-label">CUIDADO <b>EM CADA DETALHE</b></figcaption></figure><figure class="gallery-item"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="Cliente recebendo atendimento em uma barbearia"><figcaption class="gallery-label">EXPERIÊNCIA <b>DE BARBEARIA</b></figcaption></figure></div></div></section>
 <section class="section wrap" id="ambiente"><div class="experience-grid"><div class="experience-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1100&q=85" alt="Ambiente de barbearia com cadeira e estação de atendimento"><span class="photo-caption">BARBEARIA DE ELITE · EXPERIÊNCIA</span></div><div class="experience-copy"><div class="kicker">04 / EXPERIÊNCIA ELITE</div><h2 class="section-title">Um tempo<br>para <em>você.</em></h2><p>Um ambiente com personalidade para fazer uma pausa na rotina, cuidar do visual e aproveitar o momento.</p><ul class="values"><li><span>01</span>Atenção em cada detalhe</li><li><span>02</span>Respeito à sua identidade</li><li><span>03</span>Compromisso com a qualidade</li></ul><a class="button button-outline" href="#agendar">VENHA CONHECER <span class="arrow-mark" aria-hidden="true"></span></a></div></div></section>
 <section class="section booking" id="agendar"><div class="wrap booking-inner"><div class="kicker">05 / O PRÓXIMO PASSO</div><h2 class="section-title">Bora renovar<br><em>o visual?</em></h2><p class="booking-desc">Conte o que você procura. Sua mensagem será preparada para o WhatsApp, onde você confirma os horários disponíveis diretamente com a barbearia.</p><form class="booking-form" id="booking-form"><label>SEU NOME<input name="name" autocomplete="name" placeholder="Como podemos chamar você?" minlength="2" required></label><label>SERVIÇO<select name="service" required><option value="" disabled selected>Escolha uma opção</option><option>Corte masculino</option><option>Barba</option><option>Corte + barba</option><option>Quero tirar uma dúvida</option></select></label><label>QUANDO PREFERE? <input name="when" placeholder="Ex.: sexta à tarde (opcional)"></label><button class="button hold-to-confirm magnetic" id="hold-confirm" type="button"><span class="hold-progress" aria-hidden="true"></span><span class="hold-label">SEGURE PARA CONFIRMAR</span></button><p class="form-status" id="form-status" role="status" aria-live="polite">Preencha os campos e segure por 0,9 segundo. Depois, abra o WhatsApp para enviar.</p><div id="whatsapp-confirmation" class="whatsapp-confirmation" hidden></div></form></div></section>
