@@ -154,6 +154,96 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .gallery-item,.gallery-item:first-child{grid-column:auto;grid-row:auto;aspect-ratio:16/9}
 }
 
+
+/* Barra de rolagem com identidade da barbearia */
+#scissor-scrollbar{
+  display:none;
+  position:fixed;
+  z-index:30;
+  top:94px;
+  right:10px;
+  bottom:98px;
+  width:38px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  opacity:.82;
+  transition:opacity .25s;
+}
+#scissor-scrollbar:hover,
+#scissor-scrollbar:focus-visible,
+#scissor-scrollbar.is-dragging{opacity:1}
+.scissor-scrollbar__track{
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:2px;
+  transform:translateX(-50%);
+  border-radius:99px;
+  background:linear-gradient(180deg,#328cff22,#328cff88,#328cff22);
+  box-shadow:0 0 10px #1677f91c;
+}
+.scissor-scrollbar__thumb{
+  position:absolute;
+  top:0;
+  left:50%;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  transform:translateX(-50%);
+  border:1px solid #328cffaa;
+  border-radius:50%;
+  color:#cfe5ff;
+  background:linear-gradient(145deg,#142943f5,#080e19f5);
+  box-shadow:0 5px 18px #0009,0 0 0 4px #1677f916,0 0 18px #1677f933;
+  cursor:grab;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+#scissor-scrollbar:hover .scissor-scrollbar__thumb{
+  border-color:#83bdff;
+  background:linear-gradient(145deg,#1c3d64,#0a1423);
+  box-shadow:0 5px 20px #000a,0 0 0 5px #1677f922,0 0 22px #1677f955;
+}
+#scissor-scrollbar.is-dragging .scissor-scrollbar__thumb{cursor:grabbing}
+.scissor-scrollbar__thumb svg{
+  display:block;
+  width:22px;
+  height:22px;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px #328cff55);
+}
+.scissor-blade{transform-box:view-box;transform-origin:12px 12px}
+#scissor-scrollbar.is-cutting .scissor-blade--one{animation:scissor-cut-one .28s cubic-bezier(.2,.8,.2,1)}
+#scissor-scrollbar.is-cutting .scissor-blade--two{animation:scissor-cut-two .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes scissor-cut-one{0%,100%{transform:rotate(0)}45%{transform:rotate(10deg)}}
+@keyframes scissor-cut-two{0%,100%{transform:rotate(0)}45%{transform:rotate(-10deg)}}
+@media(pointer:fine) and (min-width:761px){
+  :root{scrollbar-width:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+  #scissor-scrollbar{display:flex}
+}
+@media(max-width:760px){
+  #scissor-scrollbar{display:none}
+  :root{scrollbar-width:thin;scrollbar-color:var(--electric) var(--bg)}
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-thumb{background:var(--electric);border-radius:99px}
+}
+@media(prefers-reduced-motion:reduce){
+  #scissor-scrollbar,.scissor-scrollbar__thumb{transition:none}
+  #scissor-scrollbar.is-cutting .scissor-blade--one,
+  #scissor-scrollbar.is-cutting .scissor-blade--two{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -213,6 +303,16 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 <div class="footer-bottom"><span>© <span id="year"></span> Barbearia de Elite</span><span>DISCIPLINA · FOCO · EVOLUÇÃO</span><a href="#inicio">Voltar ao topo <span class="arrow-mark arrow-mark--up" aria-hidden="true"></span></a></div>
 </div>
 </footer>
+
+<div id="scissor-scrollbar" role="scrollbar" aria-label="Navegação vertical da página. Arraste a tesoura ou use as setas do teclado." aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+  <span class="scissor-scrollbar__track" aria-hidden="true"></span>
+  <span class="scissor-scrollbar__thumb" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="scissor-blade scissor-blade--one"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 20.5 20.5"></path></g>
+      <g class="scissor-blade scissor-blade--two"><circle cx="6" cy="18" r="3"></circle><path d="M8.12 15.88 20.5 3.5"></path></g>
+    </svg>
+  </span>
+</div>
 <a class="whatsapp-float magnetic" href="https://wa.me/5582993982532?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Barbearia%20de%20Elite." target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Barbearia de Elite pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.27.6 4.48 1.75 6.43L3 29l6.85-1.8a12.9 12.9 0 0 0 6.18 1.57h.01c7.13 0 12.93-5.79 12.94-12.91A12.84 12.84 0 0 0 25.2 6.7 12.85 12.85 0 0 0 16.04 3zm0 23.6h-.01c-1.92 0-3.8-.52-5.44-1.5l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.7 10.7 0 0 1-1.65-5.66c0-5.9 4.81-10.7 10.72-10.7 2.86 0 5.55 1.11 7.57 3.14a10.64 10.64 0 0 1 3.13 7.58c0 5.9-4.8 10.68-10.7 10.68zm5.88-8.01c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.68 0 1.58 1.16 3.1 1.32 3.31.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 <script>
 const menu=document.querySelector('.menu');
@@ -448,5 +548,97 @@ holdButton.addEventListener('keydown',event=>{
 holdButton.addEventListener('keyup',event=>{
   if(event.key===' '||event.key==='Enter')stopHold();
 });
+
+/* Scrollbar temática: a tesoura acompanha e controla a rolagem */
+const scissorScrollbar=document.querySelector('#scissor-scrollbar');
+if(scissorScrollbar&&window.matchMedia('(pointer:fine) and (min-width: 761px)').matches){
+  const scissorThumb=scissorScrollbar.querySelector('.scissor-scrollbar__thumb');
+  let scissorDragging=false;
+  let scissorDragStartY=0;
+  let scissorDragStartScroll=0;
+  let scissorCutTimer=0;
+
+  const scissorMetrics=()=>{
+    const rect=scissorScrollbar.getBoundingClientRect();
+    const thumbHeight=scissorThumb.getBoundingClientRect().height;
+    const maxTravel=Math.max(0,rect.height-thumbHeight);
+    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    return {rect,thumbHeight,maxTravel,maxScroll};
+  };
+
+  const updateScissorScrollbar=()=>{
+    const {maxTravel,maxScroll}=scissorMetrics();
+    const progress=maxScroll?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
+    scissorThumb.style.top=(progress*maxTravel)+'px';
+    scissorScrollbar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+    scissorScrollbar.setAttribute('aria-valuetext',Math.round(progress*100)+'% da página');
+  };
+
+  const animateScissorCut=()=>{
+    scissorScrollbar.classList.add('is-cutting');
+    window.clearTimeout(scissorCutTimer);
+    scissorCutTimer=window.setTimeout(()=>scissorScrollbar.classList.remove('is-cutting'),190);
+  };
+
+  window.addEventListener('scroll',()=>{
+    updateScissorScrollbar();
+    animateScissorCut();
+  },{passive:true});
+  window.addEventListener('resize',updateScissorScrollbar);
+  window.addEventListener('load',updateScissorScrollbar);
+  updateScissorScrollbar();
+
+  scissorThumb.addEventListener('pointerdown',event=>{
+    if(event.button!==undefined&&event.button!==0)return;
+    event.preventDefault();
+    scissorDragging=true;
+    scissorDragStartY=event.clientY;
+    scissorDragStartScroll=window.scrollY;
+    scissorScrollbar.classList.add('is-dragging');
+    scissorThumb.setPointerCapture(event.pointerId);
+  });
+
+  scissorThumb.addEventListener('pointermove',event=>{
+    if(!scissorDragging)return;
+    const {maxTravel,maxScroll}=scissorMetrics();
+    if(maxTravel<=0||maxScroll<=0)return;
+    const delta=event.clientY-scissorDragStartY;
+    const nextScroll=scissorDragStartScroll+(delta/maxTravel)*maxScroll;
+    window.scrollTo({top:Math.min(maxScroll,Math.max(0,nextScroll)),behavior:'auto'});
+  });
+
+  const stopScissorDrag=()=>{
+    if(!scissorDragging)return;
+    scissorDragging=false;
+    scissorScrollbar.classList.remove('is-dragging');
+  };
+  scissorThumb.addEventListener('pointerup',stopScissorDrag);
+  scissorThumb.addEventListener('pointercancel',stopScissorDrag);
+  scissorThumb.addEventListener('lostpointercapture',stopScissorDrag);
+
+  scissorScrollbar.addEventListener('pointerdown',event=>{
+    if(event.target===scissorThumb||scissorThumb.contains(event.target))return;
+    if(event.button!==undefined&&event.button!==0)return;
+    const {rect,thumbHeight,maxTravel,maxScroll}=scissorMetrics();
+    if(maxTravel<=0)return;
+    const progress=Math.min(1,Math.max(0,(event.clientY-rect.top-thumbHeight/2)/maxTravel));
+    window.scrollTo({top:progress*maxScroll,behavior:'smooth'});
+  });
+
+  scissorScrollbar.addEventListener('keydown',event=>{
+    const pageStep=Math.max(240,window.innerHeight*.85);
+    let destination=null;
+    if(event.key==='ArrowDown')destination=window.scrollY+60;
+    else if(event.key==='ArrowUp')destination=window.scrollY-60;
+    else if(event.key==='PageDown')destination=window.scrollY+pageStep;
+    else if(event.key==='PageUp')destination=window.scrollY-pageStep;
+    else if(event.key==='Home')destination=0;
+    else if(event.key==='End')destination=document.documentElement.scrollHeight;
+    if(destination===null)return;
+    event.preventDefault();
+    window.scrollTo({top:destination,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+}
+
 </script>
 </body></html>
